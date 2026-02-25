@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: pikmin-birthday-hsinchu  # 這是你的 App 名稱（網址會包含這個）
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app  # 如果你的檔案叫 app.py，就用 app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.13
